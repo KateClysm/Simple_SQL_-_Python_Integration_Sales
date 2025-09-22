@@ -1,1 +1,1 @@
-# Simple_SQL_-_Python_Integration_Sales
+# Simple_SQL_Python_Integration_Sales
