@@ -1,0 +1,22 @@
+guide.txt
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entorno virtual
+env/
+venv/
+.env
+
+# Carpeta de datos y base de datos generada
+data/
+db/sales.db
+
+# Logs y archivos temporales
+*.log
+*.tmp
+
+ej12.py

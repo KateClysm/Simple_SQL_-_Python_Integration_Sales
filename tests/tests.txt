@@ -1,0 +1,13 @@
+Relaciones de claves foráneas
+    Cada Product.CategoryID existe en Categories.CategoryID.
+    Cada Sale.ProductID existe en Products.ProductID.
+    Cada Sale.CustomerID existe en Customers.CustomerID.
+    Cada Sale.EmployeeID existe en Employees.EmployeeID.
+    Cada Sale.StoreID existe en Stores.StoreID.
+
+Consistencia de precios en ventas
+    Sale.TotalAmount == Sale.QuantitySold * Products.Price
+
+Unicidad de emails
+    Customers.Email no se repite.
+    Employees.Email no se repite.

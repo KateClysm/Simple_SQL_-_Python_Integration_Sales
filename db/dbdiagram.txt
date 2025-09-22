@@ -1,0 +1,85 @@
+Table Categories {
+  CategoryID int [pk, increment]
+  CategoryName varchar(50) [not null, unique]
+}
+
+Table Products {
+  ProductID int [pk, increment]
+  Name varchar(50) [not null]
+  QuantityPerUnit int [not null]
+  Price decimal(10,2) [not null]
+  UnitsInStock int [not null]
+  UnitsInOrder int [not null]
+  CategoryID int [not null, ref: > Categories.CategoryID]
+}
+
+Table Customers {
+  CustomerID int [pk, increment]
+  FirstName varchar(50) [not null]
+  LastName varchar(50) [not null]
+  Email varchar(100) [unique]
+  Phone varchar(20)           
+}
+
+Table EmployeeTypes {
+  EmployeeTypeID int [pk, increment]
+  Position varchar(50) [not null]
+}
+
+Table Employees {
+  EmployeeID int [pk, increment]
+  FirstName varchar(50) [not null]
+  LastName varchar(50) [not null]
+  HireDate date [not null]
+  Email varchar(100) [not null, unique]
+  Phone varchar(20) [not null]
+  ReportsTo int [ref: > Employees.EmployeeID] // auto-referencia
+  EmployeeTypeID int [not null, ref: > EmployeeTypes.EmployeeTypeID]
+}
+
+Table SalesPersons {
+  EmployeeID int [pk, ref: > Employees.EmployeeID] // Solo empleados que son vendedores
+}
+
+Table Cities {
+  CityID int [pk, increment]
+  CityName varchar(100) [not null, unique]
+}
+
+Table Stores {
+  StoreID int [pk, increment]
+  StoreName varchar(100) [not null]
+  CityID int [not null, ref: > Cities.CityID]
+}
+
+Table EmployeesStores {
+  EmployeeID int [not null, ref: > Employees.EmployeeID]
+  StoreID int [not null, ref: > Stores.StoreID]
+
+  Indexes {
+    (EmployeeID, StoreID) [pk]  //pk compuesta
+  }
+}
+
+Table PaymentMethods {
+  PaymentMethodID int [pk, increment]
+  MethodName varchar(50) [not null]
+}
+
+Table Sales {
+  SaleID int [pk, increment]
+  SaleDate date [not null]
+  CustomerID int [not null, ref: > Customers.CustomerID]
+  EmployeeID int [not null, ref: > SalesPersons.EmployeeID] // Solo vendedores
+  StoreID int [not null, ref: > Stores.StoreID]
+  PaymentMethodID int [not null, ref: > PaymentMethods.PaymentMethodID]
+}
+
+Table SalesProducts {
+  SaleID int [ref: > Sales.SaleID]
+  ProductID int [not null, ref: > Products.ProductID]
+  QuantitySold int [not null]
+  Price decimal(10,2) [not null]
+  Discount int
+  TotalAmount decimal(10,2) [not null]
+}

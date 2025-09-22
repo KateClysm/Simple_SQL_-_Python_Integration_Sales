@@ -1,0 +1,60 @@
+## Tabla: Categories
+
+| Campo       | Tipo      | Clave |
+|-------------|-----------|-------|
+| CategoryID  | INTEGER   | PK    |
+| CategoryName| VARCHAR   |       |
+
+## Tabla: Products
+
+| Campo           | Tipo      | Clave | Referencia                  |
+|-----------------|-----------|-------|-----------------------------|
+| ProductID       | INTEGER   | PK    |                             |
+| Name            | VARCHAR   |       |                             |
+| QuantityPerUnit | INT       |       |                             |
+| Price           | DECIMAL   |       |                             |
+| CategoryID      | INTEGER   | FK    | Categories(CategoryID)      |
+
+## Tabla: Customers
+
+| Campo      | Tipo    | Clave |
+|------------|---------|-------|
+| CustomerID | INTEGER | PK    |
+| FirstName  | VARCHAR |       |
+| LastName   | VARCHAR |       |
+| Email      | VARCHAR |       |
+| Phone      | VARCHAR |       |
+| City       | VARCHAR |       |
+
+## Tabla: Employees
+
+| Campo      | Tipo    | Clave |
+|------------|---------|-------|
+| EmployeeID | INTEGER | PK    |
+| FirstName  | VARCHAR |       |
+| LastName   | VARCHAR |       |
+| Position   | VARCHAR |       |
+| HireDate   | DATE    |       |
+| Email      | VARCHAR |       |
+| Phone      | VARCHAR |       |
+
+## Tabla: Stores
+
+| Campo     | Tipo    | Clave |
+|-----------|---------|-------|
+| StoreID   | INTEGER | PK    |
+| StoreName | VARCHAR |       |
+| City      | VARCHAR |       |
+
+## Tabla: Sales
+
+| Campo        | Tipo     | Clave | Referencia                       |
+|--------------|---------|-------|---------------------------------  |
+| SaleID       | INTEGER | PK    |                                   |
+| SaleDate     | DATE    |       |                                   |
+| QuantitySold | INT     |       |                                   |
+| TotalAmount  | DECIMAL |       | (Calculado usando Products.Price) |
+| ProductID    | INTEGER | FK    | Products(ProductID)               |
+| CustomerID   | INTEGER | FK    | Customers(CustomerID)             |
+| EmployeeID   | INTEGER | FK    | Employees(EmployeeID)             |
+| StoreID      | INTEGER | FK    | Stores(StoreID)                   |
