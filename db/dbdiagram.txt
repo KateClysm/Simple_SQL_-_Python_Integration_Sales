@@ -3,14 +3,14 @@ Table Categories {
   CategoryName varchar(50) [not null, unique]
 }
 
-Table Products {
-  ProductID int [pk, increment]
-  Name varchar(50) [not null]
-  QuantityPerUnit int [not null]
-  Price decimal(10,2) [not null]
-  UnitsInStock int [not null]
-  UnitsInOrder int [not null]
-  CategoryID int [not null, ref: > Categories.CategoryID]
+Table Cities {
+  CityID int [pk, increment]
+  CityName varchar(100) [not null, unique]
+}
+
+Table PaymentMethods {
+  PaymentMethodID int [pk, increment]
+  MethodName varchar(50) [not null]
 }
 
 Table Customers {
@@ -19,11 +19,6 @@ Table Customers {
   LastName varchar(50) [not null]
   Email varchar(100) [unique]
   Phone varchar(20)           
-}
-
-Table EmployeeTypes {
-  EmployeeTypeID int [pk, increment]
-  Position varchar(50) [not null]
 }
 
 Table Employees {
@@ -37,19 +32,9 @@ Table Employees {
   EmployeeTypeID int [not null, ref: > EmployeeTypes.EmployeeTypeID]
 }
 
-Table SalesPersons {
-  EmployeeID int [pk, ref: > Employees.EmployeeID] // Solo empleados que son vendedores
-}
-
-Table Cities {
-  CityID int [pk, increment]
-  CityName varchar(100) [not null, unique]
-}
-
-Table Stores {
-  StoreID int [pk, increment]
-  StoreName varchar(100) [not null]
-  CityID int [not null, ref: > Cities.CityID]
+Table EmployeeTypes {
+  EmployeeTypeID int [pk, increment]
+  Position varchar(50) [not null]
 }
 
 Table EmployeesStores {
@@ -61,9 +46,14 @@ Table EmployeesStores {
   }
 }
 
-Table PaymentMethods {
-  PaymentMethodID int [pk, increment]
-  MethodName varchar(50) [not null]
+Table Stores {
+  StoreID int [pk, increment]
+  StoreName varchar(100) [not null]
+  CityID int [not null, ref: > Cities.CityID]
+}
+
+Table SalesPersons {
+  EmployeeID int [pk, ref: > Employees.EmployeeID] // Solo empleados que son vendedores
 }
 
 Table Sales {
@@ -82,4 +72,14 @@ Table SalesProducts {
   Price decimal(10,2) [not null]
   Discount int
   TotalAmount decimal(10,2) [not null]
+}
+
+Table Products {
+  ProductID int [pk, increment]
+  Name varchar(50) [not null]
+  QuantityPerUnit int [not null]
+  Price decimal(10,2) [not null]
+  UnitsInStock int [not null]
+  UnitsInOrder int [not null]
+  CategoryID int [not null, ref: > Categories.CategoryID]
 }
